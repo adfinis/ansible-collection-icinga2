@@ -242,6 +242,22 @@ icinga2_web_reporting: []
 
 icinga2_web_icingadb: []
 
+# Kubernetes resources configuration
+
+# icinga2_web_kubernetes:
+#   - name: 'kubernetes_db'
+#     db: 'mysql'
+#     host: 'db.example.com'
+#     port: '3306'
+#     dbname: 'kubernetes'
+#     username: 'kubernetes'
+#     password: '3xample'
+#     charset: 'utf8mb4'
+#     use_ssl: '1'
+#     ssl_ca: '/etc/pki/tls/certs/ca-bundle.crt'
+
+icinga2_web_kubernetes: []
+
 # IcingaDB settings
 
 # icinga2_web_icingadb_settings:
