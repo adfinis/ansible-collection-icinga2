@@ -235,6 +235,35 @@
     selevel: s0
   when: icinga2_web_reporting | length != 0
 
+- name: Enable icingaweb2 kubernetes module
+  ansible.builtin.file:
+    src: /usr/share/icingaweb2/modules/kubernetes
+    dest: /etc/icingaweb2/enabledModules/kubernetes
+    state: link
+  when: icinga2_web_kubernetes | length != 0
+
+- name: Create config directory for icingaweb2 module kubernetes
+  ansible.builtin.file:
+    path: /etc/icingaweb2/modules/kubernetes
+    state: directory
+    owner: root
+    group: icingaweb2
+    mode: "0770"
+  when: icinga2_web_kubernetes | length != 0
+
+- name: Configure icingaweb2 kubernetes module
+  ansible.builtin.template:
+    src: templates/etc/icingaweb2/modules/kubernetes/config.ini.j2
+    dest: /etc/icingaweb2/modules/kubernetes/config.ini
+    owner: root
+    group: icingaweb2
+    mode: "0660"
+    seuser: system_u
+    serole: object_r
+    setype: icingaweb2_config_t
+    selevel: s0
+  when: icinga2_web_kubernetes | length != 0
+
 - name: Create icingaweb2 admin password hash # noqa no-changed-when
   ansible.builtin.command: openssl passwd -1 '{{ icinga2_web_admin_pass }}'
   register: icinga2_web_register_admin_hash

@@ -10,5 +10,18 @@
     # No default exists for icinga2_web_grafana.
     icinga2_web_grafana:
       enabled: false
+    icinga2_web_modules:
+      - icinga-kubernetes-web
+    icinga2_web_kubernetes:
+      - name: kubernetes_db
+        db: mysql
+        host: icinga2-web-db
+        port: "3306"
+        dbname: kubernetes
+        username: kubernetes
+        password: passw0rd
+        charset: utf8mb4
+        use_ssl: "1"
+        ssl_ca: /etc/ssl/certs/ca-certificates.crt
   roles:
     - adfinis.icinga2.icinga2_web

@@ -15,8 +15,14 @@
         - authentication.ini
         - groups.ini
 
-    - name: List the icingaweb2 modules
-      ansible.builtin.command: icingacli module list
+    - name: Check that the kubernetes module is enabled and configured
+      ansible.builtin.shell: >
+        set -o pipefail;
+        icingacli module list | grep kubernetes
+        && grep 'resource = "kubernetes_db"' /etc/icingaweb2/modules/kubernetes/config.ini
+        && grep -F '[kubernetes_db]' /etc/icingaweb2/resources.ini
+      args:
+        executable: /bin/bash
       changed_when: false
 
     - name: Check that the icingaweb2 admin user was created
