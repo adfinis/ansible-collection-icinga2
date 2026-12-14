@@ -4,6 +4,21 @@ Adfinis Icinga2 Collection Release Notes
 
 .. contents:: Topics
 
+v0.2.0
+======
+
+Minor Changes
+-------------
+
+- feat(icinga2_web): icinga for kubernetes support (https://github.com/adfinis/ansible-collection-icinga2/pull/99)
+
+Bugfixes
+--------
+
+- fix(deps): update dependency black to v26.10.1 (https://github.com/adfinis/ansible-collection-icinga2/pull/90)
+- fix(deps): update dependency filelock to v4 (https://github.com/adfinis/ansible-collection-icinga2/pull/93)
+- fix(deps): update dependency wcmatch to v11.2 (https://github.com/adfinis/ansible-collection-icinga2/pull/92)
+
 v0.1.3
 ======
 
